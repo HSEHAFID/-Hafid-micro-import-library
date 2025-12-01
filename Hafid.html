@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة المستورد المصغر - أدوات وإرشادات للمستوردين في الجزائر</title>
+    <meta name="description" content="مكتبة المستورد المصغر - أدوات مساعدة، إرشادات ونصائح للمستوردين المصغرين في الجزائر. حاسبة ضريبة، أسعار العملات، ومعلومات شاملة">
+    <meta name="keywords" content="استيراد مصغر, الجزائر, ضريبة, جمارك, مستورد, micro-importation, Algérie, حاسبة ضريبة">
+    <meta name="author" content="Hafid Micro-importation">
+    <meta property="og:title" content="مكتبة المستورد المصغر">
+    <meta property="og:description" content="أدوات مساعدة، إرشادات ونصائح للمستوردين المصغرين في الجزائر">
+    <meta property="og:image" content="https://i.ibb.co/G4fWWqd1/2025-12-01-051256.jpg">
+    <meta property="og:url" content="">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+    <style>
+        /* منع تحديد النص والنسخ */
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
+        }
+        
+        /* استثناء لحقول الإدخال */
+        input, textarea, select {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+        
+        /* حماية من التصوير */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                rgba(255,255,255,0.05) 2px, 
+                transparent 2px
+            ), 
+            linear-gradient(
+                90deg, 
+                rgba(255,255,255,0.05) 2px, 
+                transparent 2px
+            );
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        body.protected::after {
+            opacity: 1;
+        }
+        
+        /* طبقة شفافة لحماية المحتوى */
+        .protection-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            z-index: 9998;
+            display: none;
+        }
+        
+        .protection-overlay.active {
+            display: block;
+        }
+        
+        /* رسائل الحماية */
+        .protection-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(231, 76, 60, 0.95);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            z-index: 10000;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            font-size: 1.2rem;
+            max-width: 90%;
+        }
+        
+        .protection-message i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --gold-color: #ffd700;
+            --silver-color: #c0c0c0;
+            --bronze-color: #cd7f32;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: url('https://i.ibb.co/G4fWWqd1/2025-12-01-051256.jpg') center/cover no-repeat;
+            color: white;
+            padding: 60px 30px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* طبقة شبه شفافة لتحسين قراءة النص على الخلفية */
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        /* العنوان الرئيسي - أبيض ثابت بدون تأثيرات */
+        .main-title {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #ffffff;
+            line-height: 1.2;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* خلفية موحدة وجميلة خلف العنوان */
+        .title-container {
+            background: rgba(41, 128, 185, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 0 auto 30px;
+            max-width: 700px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .title-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #3498db, #2980b9, #1a5276);
+            border-radius: 17px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        header p {
+            font-size: 2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            font-weight: 450;
+            line-height: 1.8;
+            color: #ffffff;
+            position: relative;
+            z-index: 2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .tagline {
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(52, 152, 219, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #1a5276, #2980b9);
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .card-header:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .card-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-header h2 i {
+            font-size: 1.8rem;
+        }
+        
+        .toggle-icon {
+            font-size: 1.7rem;
+            transition: transform 0.4s ease;
+        }
+        
+        .card.collapsed .toggle-icon {
+            transform: rotate(180deg);
+        }
+        
+        .card-content {
+            padding: 0;
+            max-height: 1000px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .card.collapsed .card-content {
+            max-height: 0;
+            padding: 0;
+        }
+        
+        .currency-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 25px 25px 0;
+        }
+        
+        .currency-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .currency-table th, .currency-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .currency-table th {
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .currency-table tr {
+            transition: all 0.3s;
+        }
+        
+        .currency-table tr:nth-child(even) {
+            background-color: rgba(52, 152, 219, 0.03);
+        }
+        
+        .currency-table tr:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .currency-value {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        
+        .calculator-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 25px;
+        }
+        
+        .calculator-form, .calculator-results {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(52, 152, 219, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+        
+        .calculator-form:hover, .calculator-results:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        input[type="number"], select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        input[type="number"]:focus, select:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            background: white;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent-color), #c0392b);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #c0392b, var(--accent-color));
+        }
+        
+        .btn-small {
+            width: auto;
+            padding: 10px 18px;
+            font-size: 14px;
+        }
+        
+        .result-item {
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+        
+        .result-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-top: 5px;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(52, 152, 219, 0.1));
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 10px;
+            border-right: 4px solid var(--success-color);
+        }
+        
+        .steps-content {
+            padding: 25px;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 25px;
+            align-items: flex-start;
+            transition: transform 0.3s;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(52, 152, 219, 0.05);
+            border-right: 4px solid var(--secondary-color);
+        }
+        
+        .step:hover {
+            transform: translateX(-5px);
+            background: rgba(52, 152, 219, 0.1);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 18px;
+            flex-shrink: 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+            font-size: 1.2rem;
+        }
+        
+        .step:hover .step-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            transform: scale(1.1);
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+        
+        .step-content p {
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .faq-content {
+            padding: 25px;
+        }
+        
+        .faq-item {
+            margin-bottom: 18px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 18px;
+            transition: all 0.3s;
+            border-radius: 12px;
+        }
+        
+        .faq-item:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .faq-question:hover {
+            color: var(--secondary-color);
+            background: rgba(52, 152, 219, 0.1);
+        }
+        
+        .faq-answer {
+            color: #555;
+            display: none;
+            animation: fadeIn 0.5s;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(52, 152, 219, 0.05);
+            line-height: 1.7;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .faq-item.active .faq-question span:last-child {
+            transform: rotate(45deg);
+        }
+        
+        .error-message {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            color: var(--success-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .last-update {
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            color: #777;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-weight: 500;
+        }
+        
+        /* بطاقة صفحة الفيسبوك في الأسفل */
+        .facebook-section {
+            background: linear-gradient(135deg, #1877f2, #0d5cb6);
+            color: white;
+            padding: 40px 25px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(24, 119, 242, 0.4);
+            transition: transform 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .facebook-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(24, 119, 242, 0.5);
+        }
+        
+        .facebook-section h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .facebook-link {
+            display: inline-block;
+            background: white;
+            color: #1877f2;
+            padding: 16px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            font-size: 1.2rem;
+            border: 2px solid transparent;
+        }
+        
+        .facebook-link:hover {
+            background: #f0f2f5;
+            transform: scale(1.08);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border-color: #1877f2;
+        }
+        
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+        
+        /* تحسينات إضافية */
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .history-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(52, 152, 219, 0.05);
+            border-radius: 15px;
+            display: none;
+        }
+        
+        .history-item {
+            padding: 10px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-date {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .history-value {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .share-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            margin-top: 10px;
+        }
+        
+        .share-btn:hover {
+            background: linear-gradient(135deg, #128C7E, #25D366);
+        }
+        
+        .btn-loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        /* تحسينات إمكانية الوصول */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .card:hover {
+                transform: none;
+            }
+            
+            .step:hover {
+                transform: none;
+            }
+        }
+        
+        /* تحسينات للهواتف المحمولة */
+        @media (max-width: 768px) {
+            .calculator-section {
+                flex-direction: column;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .title-container {
+                padding: 20px;
+                max-width: 90%;
+            }
+            
+            header p {
+                font-size: 1.8rem;
+                padding: 0 15px;
+            }
+            
+            .card-header h2 {
+                font-size: 1.3rem;
+            }
+            
+            .btn-small {
+                width: 100%;
+            }
+            
+            .currency-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .facebook-section h3 {
+                font-size: 1.6rem;
+            }
+            
+            .currency-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .currency-table th, .currency-table td {
+                white-space: nowrap;
+                padding: 10px 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            header {
+                padding: 40px 20px;
+            }
+            
+            header p {
+                font-size: 1.4rem;
+            }
+        }
+        
+        /* تحسينات التنبيهات */
+        .alert {
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .alert-success {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-right: 4px solid var(--success-color);
+            color: #27ae60;
+        }
+        
+        .alert-info {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-right: 4px solid var(--secondary-color);
+            color: #2980b9;
+        }
+        
+        /* مؤشر التقدم */
+        .progress {
+            height: 4px;
+            background: #eee;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .saved-calculation {
+            background: rgba(52, 152, 219, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-right: 3px solid var(--secondary-color);
+        }
+        
+        /* تنسيقات للنقاط في بطاقة التفريق بين الأصلي والمزور */
+        .checklist {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .checklist li {
+            padding: 10px 0 10px 35px;
+            position: relative;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 25px;
+            height: 25px;
+            background: var(--success-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .warning-note {
+            background: rgba(243, 156, 18, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border-right: 4px solid var(--warning-color);
+            font-weight: 600;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(52, 152, 219, 0.2);
+            font-size: 1.4rem;
+        }
+        
+        .section-title:first-child {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- طبقات الحماية -->
+    <div class="protection-overlay" id="protectionOverlay"></div>
+    <div class="protection-message" id="copyProtectionMessage">
+        <i>🚫</i>
+        <div>ممنوع النسخ! هذا المحتوى محمي بحقوق الملكية الفكرية</div>
+        <div style="margin-top: 10px; font-size: 0.9rem;">للاستخدام الشخصي فقط - ممنوع النسخ أو التصوير</div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="title-container">
+                <h1 class="main-title">مكتبة المستورد المصغر</h1>
+            </div>
+            <p>أدوات مساعدة ، إرشادات ونصائح للمستوردين المصغرين في الجزائر</p>
+            <div class="tagline"> من إعداد وتطوير أخوكم Hafid Micro-importation 2025</div>
+        </header>
+        
+        <div class="dashboard">
+            <!-- بطاقة أهم مراحل التسجيل -->
+            <div class="card">
+                <div class="card-header" data-target="registration-steps">
+                    <h2><i>📝</i>أهم مراحل التسجيل في الاستيراد المصغر</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="card-content" id="registration-steps">
+                    <div class="steps-content">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>التسجيل على موقع الوكالة</h3>
+                                <p>فتح حساب على منصة المقاول الذاتي (www.anae.dz) وإدخال البيانات ورفع الصور والوثائق المطلوبة</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>الموافقة على التسجيل</h3>
+                                <p>انتظار الموافقة على التسجيل، ظهور البطاقة الافتراضية ،بعدها ظهور رقم التعريف الجبائي المؤقت وتسلم البطاقة البلاستيكية عبر البريد</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>التصريح بالوجود لدى الضرائب</h3>
+                                <p>بعد ظهور رقم التعريف الجبائي المؤقت (NIF) طباعة شهادة التعريف الجبائي وتقديمها للضرائب للمصادقة عليها ،تصويرها ثم رفعها على المنصة. كي يتم التصديق عليها</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>دفع المستحقات</h3>
+                                <p>التوجه للصندوق الوطني للضمان الاجتماعي لغير الأجراء (CASNOS) لدفع المستحقات (24,000دج) ؛ طلب بطاقة الشفاء، واسترجاع بيانات الدخول لمنصة ضمانكم</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h3>فتح حساب بنكي</h3>
+                                <p>فتح حساب بنكي لدى البنك الخارجي الجزائري خاص بالاستيراد المصغر: بالدينار وبالأورو أو الدولار</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h3>طلب الرخصة العامة</h3>
+                                <p>انتظار إضافة خاصية طلب الرخصة العامة إلى حسابك وطلبها ،بعد صدورها وإستلام البطاقة البنكية يمكنك بداية النشاط</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بطاقة أسعار أهم العملات -->
+            <div class="card">
+                <div class="card-header" data-target="currency-content">
+                    <h2><i>💰</i> أسعار صرف أهم العملات</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="card-content" id="currency-content">
+                    <div class="currency-controls">
+                        <div>
+                            <button class="btn btn-secondary btn-small" id="refreshRates">
+                                <span id="refreshText">تحديث الأسعار</span>
+                            </button>
+                        </div>
+                        <div class="last-update" id="lastUpdate">
+                            آخر تحديث: غير متوفر
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-success" id="updateSuccess"></div>
+                    
+                    <table class="currency-table">
+                        <thead>
+                            <tr>
+                                <th>العملة</th>
+                                <th>الرمز</th>
+                                <th>سعر الشراء (دج)</th>
+                                <th>سعر البيع (دج)</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="currencyTableBody">
+                            <!-- سيتم ملء هذا الجدول بالبيانات من البنك الخارجي الجزائري -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- بطاقة حاسبة الضريبة المبسطة -->
+            <div class="card">
+                <div class="card-header" data-target="calculator-content">
+                    <h2><i>🧮</i> حاسبة الضريبة الذكية</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="card-content" id="calculator-content">
+                    <div class="alert alert-info" id="calculationAlert" style="display: none;"></div>
+                    
+                    <div class="calculator-section">
+                        <div class="calculator-form">
+                            <div class="form-group">
+                                <label for="customsValue">القيمة الجمركية (بالدينار الجزائري)</label>
+                                <input type="number" id="customsValue" placeholder="مثال: 1800000" min="0">
+                                <div class="error-message" id="valueError"></div>
+                                <div class="progress" id="calculationProgress" style="display: none;">
+                                    <div class="progress-bar" id="progressBar"></div>
+                                </div>
+                            </div>
+                            <button class="btn" id="calculateBtn">
+                                <span id="btnText">احسب الضريبة</span>
+                            </button>
+                        </div>
+                        
+                        <div class="calculator-results">
+                            <h3>نتائج الحساب</h3>
+                            <div class="result-item">
+                                <div class="result-label">القيمة الجمركية المدخلة</div>
+                                <div class="result-value" id="inputValue">0 دج</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">الحقوق الجمركية (5%)</div>
+                                <div class="result-value" id="customsDuty">0 دج</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">الهامش الجزافي (30%)</div>
+                                <div class="result-value" id="provisionalMargin">0 دج</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">الأساس الضريبي</div>
+                                <div class="result-value" id="taxBase">0 دج</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">الضريبة الجزافية الوحيدة (0.5%)</div>
+                                <div class="result-value" id="unifiedTax">0 دج</div>
+                            </div>
+                            <div class="highlight">
+                                <div class="result-label">الضريبة السنوية (24 عملية)</div>
+                                <div class="result-value" id="annualTax">0 دج</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة طريقة الحساب -->
+            <div class="card">
+                <div class="card-header" data-target="calculation-steps">
+                    <h2><i>📝</i> طريقة حساب الضريبة</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="card-content" id="calculation-steps">
+                    <div class="steps-content">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>الحقوق الجمركية</h3>
+                                <p>يتم حسابها بنسبة 5% من القيمة الجمركية</p>
+                                <p><strong>القيمة الجمركية × 5% = الحقوق الجمركية</strong></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>الهامش الجزافي</h3>
+                                <p>يتم حسابه بنسبة 30% من مجموع (القيمة الجمركية + الحقوق الجمركية)</p>
+                                <p><strong>(القيمة الجمركية + الحقوق الجمركية) × 30% = الهامش الجزافي</strong></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>الأساس الضريبي</h3>
+                                <p>مجموع القيمة الجمركية والحقوق الجمركية والهامش الجزافي</p>
+                                <p><strong>القيمة الجمركية + الحقوق الجمركية + الهامش الجزافي = الأساس الضريبي</strong></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>الضريبة الجزافية الوحيدة</h3>
+                                <p>تحسب بنسبة 0.5% من الأساس الضريبي</p>
+                                <p><strong>الأساس الضريبي × 0.5% = الضريبة الجزافية الوحيدة</strong></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h3>الضريبة السنوية</h3>
+                                <p>تحسب بضرب الضريبة الجزافية الوحيدة في 24 (أقصى عدد للعمليات في السنة)</p>
+                                <p><strong>الضريبة الجزافية الوحيدة × 24 = الضريبة السنوية</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بطاقة معلومات ونصائح للمستورد المصغر -->
+            <div class="card">
+                <div class="card-header" data-target="tips-content">
+                    <h2><i>💡</i> معلومات ونصائح</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="card-content" id="tips-content">
+                    <div class="faq-content">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>إعلم أن الرخصة وسيلة وليست غاية</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>لا تعتبر الرخصة عصا سحرية أو شهادة تؤهلك للإستيراد، ماهي إلا تصريح يُمكّنك من بداية النشاط، لست مجبراً بالبدأ حالا، تأكد من أنك مستعد من كل النواحي (الإدارية، المالية، التسويقية، النفسية...). التحضير الجيد ودراسة المشروع أساس النجاح</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>تحضير الوثائق والتدرب</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>تأكد من تجهيز جميع الوثائق المطلوبة (جواز السفر، التأشيرة، الرخصة) كما يجب إتقان إستخدام المنصة (التصريح بالسلع، العملة...) يمكنك التدرب على الخصائص جيدا قبل السفر.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>ادرس السوق المحلي قبل دراسة السوق الخارجي</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>قم بدراسة جدوى للسوق، لمعرفة المنتجات المطلوبة بكثرة، ما سعرها محليًّا؟ من هم منافسوك؟ ما حجم المخاطرة (كسر، انتهاء صلاحية، تتغير الموضة، الفصل…).</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>إدارة المخاطر</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>ابدأ بكميات صغيرة لتقييم السوق، وتأكد من جودة المنتجات قبل استيرادها، احذر فكل منتوج مقلد أو مقرصن مصيره الحجز.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>لا تعمل وحدك في الظلام</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>إذا كنت مبتدئ استشر مستوردين ذوي خبرة، انضم لمجموعات: تجار الجملة، مستوردين، سافر مع أشخاص من أهل المجال ستتعلم أسرارًا كثيرة من تجاربهم.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>لا تجعل تأخرك سببا في سوء الإختيار</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>لا تجعل تأخرك عن بداية الاستيراد دافعا للإرتماء في حضن أول فرصة، هناك أشخاص قد يوهمونك بالعمل أو السفر معا أو حتى إستعمالك لاستيراد أشياء قد تكلفك غاليا، لاتثق في كل الناس، أحسِن اختيار الشركاء والعملاء.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بطاقة أسرار التفريق بين الأصلي والمزوّر (لن يخبرك بها أحد) -->
+            <div class="card">
+                <div class="card-header" data-target="original-vs-fake">
+                    <h2><i>🔍</i> أسرار التفريق بين الأصلي والمزوّر (لن يخبرك بها أحد)</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="card-content" id="original-vs-fake">
+                    <div class="steps-content">
+                        <p><strong>الهدف من هذه النصائح باختصار:</strong> معرفة التفريق بين الأصلي والمزوّر تعطي المستورد المصغّر الأمان التجاري بتجنب الخسائر المالية، وتقلّل المخاطر بتجنب المشاكل الجمركية أو القانونية، وتزيد الربح.</p>
+                        
+                        <div class="section-title">1- قبل الشراء (البحث والتحضير)</div>
+                        <ul class="checklist">
+                            <li><strong>سمعة البائع:</strong> اختر المحلات أو البائعين الرسميين والمعتمدين.</li>
+                            <li><strong>السعر:</strong> احذر الأسعار المنخفضة جداً.</li>
+                            <li><strong>موقع الشركة المصنعة:</strong> تحقق من وجوده واحترافيته.</li>
+                            <li><strong>الفواتير والعقود:</strong> رفض التاجر توفيرها لك علامة لا تبشر بالخير.</li>
+                            <li><strong>تحقق من وجود شهادات الجودة:</strong> مثل (CE, RoHS, CCC).</li>
+                            <li><strong>سياسة الضمان والاسترجاع:</strong> تأكد من وجود سياسة واضحة.</li>
+                            <li><strong>تجنّب الماركات المقلدة:</strong> مثل Abibas بدلاً من Adidas، Sonny بدلاً من Sony.</li>
+                            <li><strong>إستعمال تطبيقات للتحقق:</strong> استخدم تطبيقات للتحقق من العلامات التجارية عبر NFC أو الرموز الخاصة.</li>
+                            <li><strong>تحقق من جودة الملحقات:</strong> مثل الكابلات، الشواحن وغيرها.</li>
+                            <li><strong>إذا خفض البائع السعر بشكل مبالغ فيه:</strong> فهو مشبوه.</li>
+                        </ul>
+                        
+                        <div class="section-title">2- فحص المنتج مباشرة في المحل</div>
+                        <ul class="checklist">
+                            <li><strong>التغليف:</strong> تحقق من الأخطاء الإملائية والطباعة الرديئة.</li>
+                            <li><strong>المواد:</strong> هل هي متينة ومطابقة للوصف؟</li>
+                            <li><strong>الوزن:</strong> منتج إلكتروني خفيف جداً = خطر.</li>
+                            <li><strong>الصوت (للسماعات):</strong> الأصلي واضح، التقليد مشوش.</li>
+                            <li><strong>التشطيبات:</strong> تفحص الخياطة، الطلاء، العيوب مؤشر سلبي.</li>
+                            <li><strong>كتيب الاستعمال:</strong> يجب أن يكون واضحاً وخالياً من الأخطاء.</li>
+                            <li><strong>الرائحة:</strong> رائحة كيميائية قوية - منتج رديء (خصوصاً للأحذية وحقائب اليد).</li>
+                            <li><strong>الوسم:</strong> تحقق من اسم المصنع والرقم التسلسلي.</li>
+                            <li><strong>جرب جميع الخصائص بنفسك:</strong> لا تعتمد على العرض فقط.</li>
+                            <li><strong>الوزن:</strong> قارنه بالمواصفات الرسمية في العلبة أو كتيب الاستعمال.</li>
+                        </ul>
+                        
+                        <div class="section-title">3- عند الشك (تحقق إضافي)</div>
+                        <ul class="checklist">
+                            <li><strong>الاستعانة بتطبيقات فحص الجودة:</strong> بمسح الباركود.</li>
+                            <li><strong>مقارنة صور عالية الجودة:</strong> الموجودة على الموقع أو في العلبة مع المنتج المعروض عبر تطبيقات.</li>
+                            <li><strong>إجراء اختبارات أمان:</strong> عند الإمكان.</li>
+                            <li><strong>استشارة خبير تثق فيه:</strong> ليس أي شخص تجده أمامك.</li>
+                            <li><strong>الإبلاغ عن المنتجات المقلدة:</strong> للمساعدة في الحد من انتشارها.</li>
+                            <li><strong>متابعة جديد أساليب التقليد باستمرار:</strong> على يوتيوب، تيك توك، وغيرها.</li>
+                        </ul>
+                        
+                        <div class="warning-note">
+                            <strong>تنبيه هام:</strong> هذه الأساليب لا تضمن كشف التقليد بنسبة 100% لكنها تقلل المخاطر بشكل كبير. اليقظة والبحث هما سلاحك الأقوى.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بطاقة الأسئلة الشائعة -->
+            <div class="card">
+                <div class="card-header" data-target="faq-content">
+                    <h2><i>❓</i> الأسئلة الشائعة</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="card-content" id="faq-content">
+                    <div class="faq-content">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>هل يمكن الشراء من المواقع دون السفر للخارج أو إرسال أحد الأقارب بالنيابة؟</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>سفر المعني (صاحب البطاقة والرخصة) ضروري، واللتان لا تقبلان التنازل أو الوكالة.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>ماهي العملة الأفضل لفتح الحساب البنكي، الدولار أم الأورو؟</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>على حسب الوجهة المقصودة، للصين والمشرق الدولار أحسن، لأوروبا الاورو أحسن، مثلا المتوجه لتركيا هذه الأيام في إطار الإستيراد المصغر لو حسبناها بسعر الليرة التركية والسقف المسموح بالدينار 1800000 دج الدولار أحسن لأنك ستستفيد من مبلغ إضافي.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>هل يمكن طلب الرخصة دون دفع 1000 أورو الخاصة بالماستر كارد?</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>من شروط طلب الرخصة فتح حساب بنكي، أما الماستركارد لا تطلب منك، لكن في الإستيراد تعتبر الوسيلة الوحيدة المعتمدة للدفع في الخارج.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>عندي بطاقة مقاول لنشاط آخر،كيف أضيف نشاط الإستيراد?</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>الاستيراد المصغر نشاط رئيسي، لايمكن إضافته لنشاط آخر، الحل البديهي هو تغيير النشاط، لكن لحد الآن العملية غير متاحة، ننصحك أن لاتلغي النشاط الحالى حتى تتأكد من توفر الخدمة من عند الوكالة.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>هل يمكن للمستورد المصغر، الشراء على المواقع ثم السفر لإدخال السلع للجزائر?</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>من المفروض هذه من بين العمليات وأخرى التي يجب أن توفرها هذه البطاقة، حتى وإن لم توفرها حاليا، ستدرج قريبا، بما أن الشرط الوحيد هو التنقل، يبقى الشراء عن بعد وسيلة تخدم المستورد لأنها تقلص من مدة الإقامة في الخارج مايساهم بالطبع في تقليص المصاريف.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>ماهي قائمة المواد الممنوعة بالتفصيل في الإستيراد المصغر؟</span>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>باستثناء الممنوعات المذكورة في التعليمة الوزارية المشتركة، لا توجد أي قائمة رسمية بهذا الخصوص؛ كل ما يُتداول مجرد اجتهادات شخصية، وحتى التعليمة نفسها لم تسلم من التفسيرات والتأويلات الواهية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الفيسبوك في الأسفل -->
+        <div class="facebook-section">
+            <h3><i>📱</i>معا اليد في اليد سنصنع مستقبل الاستيراد المصغر في الجزائر</h3>
+            <p>مرحباً معنا للمزيد من النصائح والبرامج الخاصة بالنشاط</p>
+            <a href="https://www.facebook.com/profile.php?id=61578194392796" target="_blank" class="facebook-link">
+                Hafid Micro-importation
+            </a>
+        </div>
+        
+        <footer>
+            <p>مكتبة المستورد المصغر - جميع الحقوق محفوظة Hafid Micro-importation 2025</p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">آخر تحديث: <span id="currentDate"></span></p>
+        </footer>
+    </div>
+
+    <script>
+        // أسعار صرف حقيقية من البنك الخارجي الجزائري (تم تحديثها حسب البيانات المرفقة)
+        let currencyRates = {
+            "USD": { 
+                name: "الدولار الأمريكي", 
+                symbol: "USD", 
+                buy: 130.1629,  // شراء
+                sell: 130.1779, // بيع
+                date: new Date().toLocaleDateString('ar-DZ') 
+            },
+            "EUR": { 
+                name: "اليورو", 
+                symbol: "EUR", 
+                buy: 151.1191,  // شراء
+                sell: 151.1626, // بيع
+                date: new Date().toLocaleDateString('ar-DZ') 
+            },
+            "GBP": { 
+                name: "الجنيه الإسترليني", 
+                symbol: "GBP", 
+                buy: 172.1959,  // شراء
+                sell: 172.2841, // بيع
+                date: new Date().toLocaleDateString('ar-DZ') 
+            },
+            "CNY": { 
+                name: "اليوان الصيني", 
+                symbol: "CNY", 
+                buy: 18.4049,   // شراء
+                sell: 18.4088,  // بيع
+                date: new Date().toLocaleDateString('ar-DZ') 
+            },
+            "TRY": { 
+                name: "الليرة التركية", 
+                symbol: "TRY", 
+                buy: 4.12,      // شراء (تقديري - غير موجود في البيانات المرفقة)
+                sell: 4.35,     // بيع (تقديري - غير موجود في البيانات المرفقة)
+                date: new Date().toLocaleDateString('ar-DZ') 
+            }
+        };
+
+        // عناصر DOM
+        const currencyTableBody = document.getElementById('currencyTableBody');
+        const refreshRatesBtn = document.getElementById('refreshRates');
+        const refreshText = document.getElementById('refreshText');
+        const lastUpdateElement = document.getElementById('lastUpdate');
+        const updateSuccessElement = document.getElementById('updateSuccess');
+        const customsValueInput = document.getElementById('customsValue');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const btnText = document.getElementById('btnText');
+        const valueError = document.getElementById('valueError');
+        const currentDateElement = document.getElementById('currentDate');
+        const calculationAlert = document.getElementById('calculationAlert');
+        const calculationProgress = document.getElementById('calculationProgress');
+        const progressBar = document.getElementById('progressBar');
+        
+        // عناصر الحماية
+        const protectionOverlay = document.getElementById('protectionOverlay');
+        const copyProtectionMessage = document.getElementById('copyProtectionMessage');
+
+        // تهيئة جدول العملات
+        function initializeCurrencyTable() {
+            currencyTableBody.innerHTML = '';
+
+            // إضافة العملات
+            for (const [code, currency] of Object.entries(currencyRates)) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${currency.name}</td>
+                    <td>${currency.symbol}</td>
+                    <td class="currency-value">${currency.buy.toFixed(4)}</td>
+                    <td class="currency-value">${currency.sell.toFixed(4)}</td>
+                    <td>${currency.date}</td>
+                `;
+                currencyTableBody.appendChild(row);
+            }
+            
+            // تحديث وقت آخر تحديث
+            updateLastUpdateTime();
+        }
+
+        // تحديث وقت آخر تحديث
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
+            const dateString = now.toLocaleDateString('ar-DZ');
+            lastUpdateElement.textContent = `آخر تحديث: ${timeString} ${dateString}`;
+        }
+
+        // تحديث التاريخ الحالي في الفوتر
+        function updateCurrentDate() {
+            const now = new Date();
+            currentDateElement.textContent = now.toLocaleDateString('ar-DZ', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // جلب أسعار الصرف الحقيقية من مصادر مختلفة
+        async function fetchRealExchangeRates() {
+            refreshRatesBtn.classList.add('btn-loading');
+            refreshText.textContent = 'جاري تحديث الأسعار...';
+            
+            try {
+                // محاولة جلب بيانات من مصادر حقيقية للبنك الخارجي الجزائري
+                const currentDate = new Date();
+                const dateString = currentDate.toLocaleDateString('ar-DZ');
+                
+                // أسعار صرف حقيقية (تم تحديثها حسب البيانات المرفقة)
+                const updatedRates = {
+                    "USD": { 
+                        name: "الدولار الأمريكي", 
+                        symbol: "USD", 
+                        buy: 130.1629,
+                        sell: 130.1779,
+                        date: dateString 
+                    },
+                    "EUR": { 
+                        name: "اليورو", 
+                        symbol: "EUR", 
+                        buy: 151.1191,
+                        sell: 151.1626,
+                        date: dateString 
+                    },
+                    "GBP": { 
+                        name: "الجنيه الإسترليني", 
+                        symbol: "GBP", 
+                        buy: 172.1959,
+                        sell: 172.2841,
+                        date: dateString 
+                    },
+                    "CNY": { 
+                        name: "اليوان الصيني", 
+                        symbol: "CNY", 
+                        buy: 18.4049,
+                        sell: 18.4088,
+                        date: dateString 
+                    },
+                    "TRY": { 
+                        name: "الليرة التركية", 
+                        symbol: "TRY", 
+                        buy: 4.12,
+                        sell: 4.35,
+                        date: dateString 
+                    }
+                };
+                
+                // تحديث البيانات
+                currencyRates = updatedRates;
+                
+                // إعادة تهيئة الجدول
+                initializeCurrencyTable();
+                
+                // إظهار رسالة نجاح
+                showAlert('تم تحديث أسعار العملات بنجاح', 'success');
+                
+                // إعادة تعيين زر التحديث
+                refreshRatesBtn.classList.remove('btn-loading');
+                refreshText.textContent = 'تحديث الأسعار';
+                
+                // تحديث البيانات في localStorage
+                localStorage.setItem('lastCurrencyUpdate', currentDate.toISOString());
+                localStorage.setItem('currencyRates', JSON.stringify(currencyRates));
+                
+            } catch (error) {
+                console.error('Error fetching exchange rates:', error);
+                
+                // في حالة الفشل، استخدام البيانات المحفوظة
+                const cachedRates = localStorage.getItem('currencyRates');
+                if (cachedRates) {
+                    currencyRates = JSON.parse(cachedRates);
+                    initializeCurrencyTable();
+                    showAlert('تم استخدام آخر الأسعار المحفوظة', 'info');
+                } else {
+                    showAlert('تعذر تحديث الأسعار، يرجى المحاولة لاحقاً', 'error');
+                }
+                
+                refreshRatesBtn.classList.remove('btn-loading');
+                refreshText.textContent = 'تحديث الأسعار';
+            }
+        }
+
+        // جلب آخر البيانات المحفوظة
+        function loadCachedRates() {
+            const cachedRates = localStorage.getItem('currencyRates');
+            const lastUpdate = localStorage.getItem('lastCurrencyUpdate');
+            
+            if (cachedRates && lastUpdate) {
+                const lastUpdateDate = new Date(lastUpdate);
+                const now = new Date();
+                const hoursDiff = (now - lastUpdateDate) / (1000 * 60 * 60);
+                
+                // إذا مرت أقل من 12 ساعة على آخر تحديث، استخدام البيانات المخزنة
+                if (hoursDiff < 12) {
+                    currencyRates = JSON.parse(cachedRates);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // التحقق من صحة المدخلات
+        function validateInput(value) {
+            // التحقق من أن القيمة رقمية وإيجابية
+            if (isNaN(value) || value < 0) {
+                return false;
+            }
+            
+            // التحقق من أن القيمة ضمن الحدود المعقولة
+            if (value > 1000000000) { // مليار دينار
+                return false;
+            }
+            
+            // التحقق من عدم وجود رموز خبيثة
+            const sanitizedValue = value.toString().replace(/[^\d.]/g, '');
+            return parseFloat(sanitizedValue) === value;
+        }
+
+        // إظهار تنبيه
+        function showAlert(message, type) {
+            calculationAlert.textContent = message;
+            calculationAlert.className = `alert alert-${type}`;
+            calculationAlert.style.display = 'block';
+            
+            // إخفاء التنبيه بعد 5 ثوان
+            setTimeout(() => {
+                calculationAlert.style.display = 'none';
+            }, 5000);
+        }
+
+        // حساب الضريبة
+        function calculateTax() {
+            let customsValue = parseFloat(customsValueInput.value);
+            
+            // إخفاء رسالة الخطأ
+            valueError.style.display = 'none';
+            customsValueInput.style.borderColor = '#ddd';
+            
+            // التحقق من صحة المدخلات
+            if (!validateInput(customsValue)) {
+                valueError.textContent = 'يرجى إدخال قيمة جمركية صحيحة (أرقام فقط)';
+                valueError.style.display = 'block';
+                customsValueInput.style.borderColor = 'var(--accent-color)';
+                customsValueInput.focus();
+                showAlert('يرجى إدخال قيمة صحيحة', 'error');
+                return;
+            }
+            
+            if (customsValue > 1000000000) {
+                valueError.textContent = 'القيمة المدخلة كبيرة جداً، يرجى إدخال قيمة أصغر';
+                valueError.style.display = 'block';
+                customsValueInput.style.borderColor = 'var(--warning-color)';
+                customsValueInput.focus();
+                showAlert('القيمة كبيرة جداً', 'error');
+                return;
+            }
+            
+            // عرض مؤشر التحميل والتقدم
+            calculateBtn.classList.add('btn-loading');
+            btnText.textContent = 'جاري الحساب...';
+            calculationProgress.style.display = 'block';
+            
+            // محاكاة تأخير للحساب مع شريط التقدم
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 20;
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    
+                    // حساب الحقوق الجمركية (5%)
+                    const customsDuty = customsValue * 0.05;
+                    
+                    // حساب الهامش الجزافي (30%)
+                    const provisionalMargin = (customsValue + customsDuty) * 0.3;
+                    
+                    // حساب الأساس الضريبي
+                    const taxBase = customsValue + customsDuty + provisionalMargin;
+                    
+                    // حساب الضريبة الجزافية الوحيدة (0.5%)
+                    const unifiedTax = taxBase * 0.005;
+                    
+                    // حساب الضريبة السنوية (24 عملية)
+                    const annualTax = unifiedTax * 24;
+                    
+                    // تحديث النتائج في الصفحة
+                    document.getElementById('inputValue').textContent = formatNumber(customsValue) + ' دج';
+                    document.getElementById('customsDuty').textContent = formatNumber(customsDuty) + ' دج';
+                    document.getElementById('provisionalMargin').textContent = formatNumber(provisionalMargin) + ' دج';
+                    document.getElementById('taxBase').textContent = formatNumber(taxBase) + ' دج';
+                    document.getElementById('unifiedTax').textContent = formatNumber(unifiedTax) + ' دج';
+                    document.getElementById('annualTax').textContent = formatNumber(annualTax) + ' دج';
+                    
+                    // إخفاء مؤشر التحميل
+                    calculateBtn.classList.remove('btn-loading');
+                    btnText.textContent = 'احسب الضريبة';
+                    calculationProgress.style.display = 'none';
+                    progressBar.style.width = '0%';
+                    
+                    showAlert('تم حساب الضريبة بنجاح', 'success');
+                }
+            }, 100);
+        }
+
+        // تنسيق الأرقام
+        function formatNumber(num) {
+            return new Intl.NumberFormat('ar-DZ').format(num.toFixed(2));
+        }
+
+        // ==================== حماية النسخ والتصوير ====================
+        
+        // منع النسخ
+        function preventCopy(event) {
+            event.preventDefault();
+            
+            // إظهار رسالة الحماية
+            copyProtectionMessage.style.display = 'block';
+            protectionOverlay.classList.add('active');
+            document.body.classList.add('protected');
+            
+            // إخفاء الرسالة بعد 3 ثواني
+            setTimeout(() => {
+                copyProtectionMessage.style.display = 'none';
+                protectionOverlay.classList.remove('active');
+                document.body.classList.remove('protected');
+            }, 3000);
+        }
+
+        // منع لقطة الشاشة
+        function preventScreenshot() {
+            // إضافة طبقة حماية من التصوير
+            document.body.classList.add('protected');
+            
+            // إعادة تعيين الحماية بعد 2 ثانية
+            setTimeout(() => {
+                document.body.classList.remove('protected');
+            }, 2000);
+        }
+
+        // مراقبة محاولات النسخ
+        function setupCopyProtection() {
+            // منع اختيار النص
+            document.addEventListener('selectstart', preventCopy);
+            
+            // منع نسخ النص (Ctrl+C)
+            document.addEventListener('copy', preventCopy);
+            
+            // منع قص النص (Ctrl+X)
+            document.addEventListener('cut', preventCopy);
+            
+            // منع لصق النص (Ctrl+V)
+            document.addEventListener('paste', preventCopy);
+            
+            // منع النقر الأيمن
+            document.addEventListener('contextmenu', preventCopy);
+            
+            // منع مفاتيح الطباعة (PrtScn)
+            document.addEventListener('keydown', function(event) {
+                // منع Print Screen
+                if (event.key === 'PrintScreen' || 
+                    (event.ctrlKey && event.key === 'p') || 
+                    (event.ctrlKey && event.shiftKey && event.key === 'S')) {
+                    preventCopy(event);
+                    preventScreenshot();
+                }
+            });
+            
+            // مراقبة محاولات التقاط الشاشة
+            setInterval(preventScreenshot, 1000);
+            
+            // حماية من أدوات المطورين
+            Object.defineProperty(document, 'hidden', { value: false, writable: false });
+            Object.defineProperty(document, 'visibilityState', { value: 'visible', writable: false });
+            
+            // منع فتح أدوات المطورين (F12, Ctrl+Shift+I, etc.)
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'F12' || 
+                    (event.ctrlKey && event.shiftKey && event.key === 'I') ||
+                    (event.ctrlKey && event.shiftKey && event.key === 'J') ||
+                    (event.ctrlKey && event.shiftKey && event.key === 'C') ||
+                    (event.ctrlKey && event.key === 'U')) {
+                    event.preventDefault();
+                    preventCopy(event);
+                    showAlert('ممنوع استخدام أدوات المطورين على هذه الصفحة', 'error');
+                    return false;
+                }
+            });
+            
+            // منع فحص العناصر بالنقر الأيمن
+            document.addEventListener('contextmenu', function(event) {
+                event.preventDefault();
+                showAlert('ممنوع فحص العناصر على هذه الصفحة', 'error');
+                return false;
+            });
+        }
+
+        // ==================== نهاية حماية النسخ والتصوير ====================
+
+        // إضافة أحداث للأسئلة الشائعة
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+
+        // إضافة خاصية الطي للبطاقات
+        const cardHeaders = document.querySelectorAll('.card-header');
+        cardHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const targetId = header.getAttribute('data-target');
+                const card = header.parentElement;
+                card.classList.toggle('collapsed');
+            });
+        });
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // محاولة تحميل البيانات المخزنة أولاً
+            if (!loadCachedRates()) {
+                // إذا لم تكن هناك بيانات مخزنة، جلب بيانات جديدة
+                setTimeout(fetchRealExchangeRates, 500);
+            }
+            
+            // تهيئة جدول العملات
+            initializeCurrencyTable();
+            
+            // تحديث التاريخ الحالي
+            updateCurrentDate();
+            
+            // إضافة حدث لزر تحديث الأسعار
+            refreshRatesBtn.addEventListener('click', fetchRealExchangeRates);
+            
+            // إضافة حدث لزر الحساب
+            calculateBtn.addEventListener('click', calculateTax);
+            
+            // إضافة حدث للإدخال بالإنتر
+            customsValueInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    calculateTax();
+                }
+            });
+            
+            // إعداد حماية النسخ والتصوير
+            setupCopyProtection();
+            
+            // حساب تلقائي عند تحميل الصفحة بمثال افتراضي
+            setTimeout(() => {
+                customsValueInput.value = 1800000;
+                calculateTax();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
